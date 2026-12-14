@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14101f">
+<title>CX15 Songbook</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>CX15 <span>Songbook</span></h1>
+    <span id="count"></span>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search title, artist or number" autocomplete="off" spellcheck="false">
+    <button id="clear" aria-label="Clear search" hidden>×</button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button data-view="title" class="on" role="tab">Title A–Z</button>
+    <button data-view="artist" role="tab">Artist</button>
+    <button data-view="fav" role="tab">★ My list</button>
+  </nav>
+</header>
+<main id="list" tabindex="-1"><div id="spacer"></div><div id="rows"></div></main>
+<aside id="letters" aria-label="Jump to letter"></aside>
+<div id="empty" hidden></div>
+
+<div id="sheet" hidden>
+  <div class="card">
+    <div class="num" id="sNum"></div>
+    <div class="t" id="sTitle"></div>
+    <div class="a" id="sArtist"></div>
+    <div class="btns">
+      <button id="sFav"></button>
+      <button id="sArtistBtn">More by this artist</button>
+      <button id="sClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
