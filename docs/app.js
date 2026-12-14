@@ -8,14 +8,21 @@
   const letterOf = (k) => (/[a-z]/.test(k[0] || "") ? k[0].toUpperCase() : "#");
 
   // song: {n, t, a, c, tk, ak, hay}
-  const songs = window.SONGS.map(([n, t, a, c]) => {
+  const songs = window.SONGS.map(([n, t, a, v, c]) => {
     const tk = sortKey(t), ak = sortKey(a);
-    return { n, t, a, c: !!c, tk, ak, hay: norm(t + " " + a) + " " + n + " " + String(+n) };
+    return { n, t, a, v, c: !!c, tk, ak, hay: norm(t + " " + a) + " " + n + " " + String(+n) };
   });
+  // "My CX15 has songs up to Vol N": hide songs from later volumes
+  const LATEST = window.LATEST_VOL || 0;
+  const volSel = $("vol");
+  for (let v = LATEST; v >= 7; v--) volSel.add(new Option(v === LATEST ? `Vol ${v} (latest)` : `Vol ${v}`, v));
+  let maxVol = +(localStorage.getItem("cx15.maxvol") || LATEST);
+  volSel.value = maxVol;
+  volSel.onchange = () => { maxVol = +volSel.value; localStorage.setItem("cx15.maxvol", maxVol); build(); };
+  const owned = (s) => !s.v || s.v <= maxVol;
   const byTitle = songs.slice().sort((x, y) => x.tk.localeCompare(y.tk) || x.ak.localeCompare(y.ak) || x.n.localeCompare(y.n));
   const byArtist = songs.slice().sort((x, y) => x.ak.localeCompare(y.ak) || x.a.localeCompare(y.a) || x.tk.localeCompare(y.tk));
   const byNum = Object.fromEntries(songs.map((s) => [s.n, s]));
-  $("count").textContent = songs.length.toLocaleString() + " songs";
 
   let favs = new Set(JSON.parse(localStorage.getItem("cx15.favs") || "[]"));
   const saveFavs = () => localStorage.setItem("cx15.favs", JSON.stringify([...favs]));
@@ -24,7 +31,8 @@
 
   function build() {
     const terms = norm(q.value).trim().split(/\s+/).filter(Boolean);
-    const match = (s) => terms.every((w) => s.hay.includes(w));
+    const match = (s) => owned(s) && terms.every((w) => s.hay.includes(w));
+    $("count").textContent = songs.filter(owned).length.toLocaleString() + " songs";
     items = []; letterIdx = {};
     if (view === "fav") {
       const list = [...favs].map((n) => byNum[n]).filter(Boolean).filter(match).sort((x, y) => x.tk.localeCompare(y.tk));
@@ -123,6 +131,7 @@
   function openSheet(s) {
     cur = s;
     $("sNum").textContent = s.n; $("sTitle").textContent = s.t; $("sArtist").textContent = s.a;
+    $("sVol").textContent = s.c ? "Added by you" : s.v ? `Added in Vol ${s.v === 7 ? "2–7" : s.v}` : "";
     $("sFav").textContent = favs.has(s.n) ? "★ Remove from my list" : "☆ Add to my list";
     sheet.hidden = false;
   }

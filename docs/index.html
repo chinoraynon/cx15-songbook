@@ -17,6 +17,11 @@
     <input id="q" type="search" placeholder="Search title, artist or number" autocomplete="off" spellcheck="false">
     <button id="clear" aria-label="Clear search" hidden>×</button>
   </div>
+  <div class="opts">
+    <label>My CX15 has songs up to <select id="vol"></select></label>
+    <button id="infoBtn" aria-label="About this list">ⓘ</button>
+  </div>
+  <p id="info" hidden>This list has the songs Platinum added in volumes 2 to 36 (codes 17101 and up, plus some regional songs), taken from Platinum's official song-update lists. The CX15's original built-in songs (codes below 17101) aren't listed yet. To find your unit's volume, press <b>New Song</b> on the remote, or try code <b>42447</b> (Oh Giliw, the first song of Vol 36).</p>
   <nav class="tabs" role="tablist">
     <button data-view="title" class="on" role="tab">Title A–Z</button>
     <button data-view="artist" role="tab">Artist</button>
@@ -32,6 +37,7 @@
     <div class="num" id="sNum"></div>
     <div class="t" id="sTitle"></div>
     <div class="a" id="sArtist"></div>
+    <div class="v" id="sVol"></div>
     <div class="btns">
       <button id="sFav"></button>
       <button id="sArtistBtn">More by this artist</button>
@@ -42,5 +48,6 @@
 
 <script src="songs.js"></script>
 <script src="app.js"></script>
+<script>document.getElementById("infoBtn").onclick=()=>{const i=document.getElementById("info");i.hidden=!i.hidden;dispatchEvent(new Event("resize"));};</script>
 </body>
 </html>
